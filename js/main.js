@@ -80,6 +80,17 @@ function showNotification(title, message) {
     });
   }
 }
+document.addEventListener("DOMContentLoaded", () => {
+  new Choices("#reciterSelect", {
+    searchEnabled: true,
+    itemSelectText: "",
+  });
+
+  new Choices("#surahSelect", {
+    searchEnabled: true,
+    itemSelectText: "",
+  });
+});
 requestNotificationPermission();
 const suraNames = [
   "Al-Fatihah", "Al-Baqarah", "Aal-E-Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf",
