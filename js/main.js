@@ -153,25 +153,3 @@ surahSelect.addEventListener("change", () => {
       quranTextDiv.innerHTML = "<p style='color:red;'>⚠️ Error loading the Surah.</p>";
     });
 });
-async function loadSurahAndThen(surahNumber) {
-  quranTextDiv.innerHTML = "<p>📖 Loading Surah...</p>";
-  try {
-    const response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/ar.alafasy`);
-    const data = await response.json();
-    const name = data.data.name;
-    const englishName = data.data.englishName;
-    const ayahs = data.data.ayahs;
-    const ayahHtml = ayahs.map(ayah => `<p><b>(${ayah.numberInSurah})</b> ${ayah.text}</p>`).join("");
-    quranTextDiv.innerHTML = `
-      <h4>${englishName} - ${name}</h4>
-      ${ayahHtml}
-    `;
-    afterTextShown();
-  } catch (error) {
-    quranTextDiv.innerHTML = "<p style='color:red;'>❌ Failed to load Surah text.</p>";
-  }
-}
-surahSelect.addEventListener("change", () => {
-  loadSurahAndThen(surahSelect.value);
-});
-
