@@ -37,10 +37,19 @@ function startCountdown(remaining) {
   const interval = setInterval(() => {
     remaining -= 1000;
     if (remaining <= 0) {
-      clearInterval(interval);
-      countdownDiv.innerHTML = "✅ You can get a new mission now!";
-      taskButton.disabled = false;
-    } else {
+  clearInterval(interval);
+  countdownDiv.innerHTML = "✅ يمكنك الآن الحصول على مهمة جديدة!";
+  taskButton.disabled = false;
+
+  // إشعار بأن المهمة جاهزة
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification("📌 مهمتك جاهزة!", {
+      body: "تحرك الأن لمهمتك الجديده🌟",
+      icon: "imgs/praying.png"
+    });
+  }
+}
+ else {
       updateCountdown(remaining);
     }
   }, 1000);
@@ -67,11 +76,14 @@ function requestNotificationPermission() {
   if ("Notification" in window) {
     Notification.requestPermission().then(permission => {
       if (permission === "granted") {
-        console.log("📢 Notifications allowed");
+        console.log("📢 تم السماح بالإشعارات");
       }
     });
   }
 }
+
+requestNotificationPermission();
+
 function showNotification(title, message) {
   if ("Notification" in window && Notification.permission === "granted") {
     new Notification(title, {
@@ -110,7 +122,6 @@ const reciterSelect = document.getElementById("reciterSelect");
 const playButton = document.getElementById("playButton");
 const loopButton = document.getElementById("loopButton");
 const audioPlayer = document.getElementById("audioPlayer");
-const quranTextDiv = document.getElementById("quranText");
 for (let i = 0; i < suraNames.length; i++) {
   const option = document.createElement("option");
   option.value = i + 1;
@@ -140,27 +151,5 @@ playButton.addEventListener("click", () => {
       playButton.innerHTML = `<i class="fa-solid fa-play"></i> Play Audio`;
       alert("Unable to play the audio. Please try another reciter or surah.");
       console.error(e);
-    });
-});
-surahSelect.addEventListener("change", () => {
-  const surahNumber = surahSelect.value;
-  quranTextDiv.innerHTML = "<p>📖 Loading Surah...</p>";
-  fetch(`http://api.alquran.cloud/v1/quran/quran-uthmani`)
-    .then(response => response.json())
-    .then(data => {
-      const surahName = data.data.name;
-      const surahEnglishName = data.data.englishName;
-      const ayahs = data.data.ayahs;
-      const ayahHtml = ayahs.map(ayah =>
-        `<p><b>(${ayah.numberInSurah})</b> ${ayah.text}</p>`
-      ).join("");
-      quranTextDiv.innerHTML = `
-        <h4 style="text-align:center; margin-bottom: 10px;">${surahEnglishName} - ${surahName}</h4>
-        ${ayahHtml}
-      `;
-    })
-    .catch(error => {
-      console.error(error);
-      quranTextDiv.innerHTML = "<p style='color:red;'>⚠️ Error loading the Surah.</p>";
     });
 });
