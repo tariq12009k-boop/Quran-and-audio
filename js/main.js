@@ -32,28 +32,7 @@ taskButton.addEventListener("click", () => {
   showNotification("Your mission today", randomTask);
   startCountdown(WAIT_TIME);
 });
-function startCountdown(remaining) {
-  updateCountdown(remaining);
-  const interval = setInterval(() => {
-    remaining -= 1000;
-    if (remaining <= 0) {
-  clearInterval(interval);
-  countdownDiv.innerHTML = "✅ يمكنك الآن الحصول على مهمة جديدة!";
-  taskButton.disabled = false;
 
-  // إشعار بأن المهمة جاهزة
-  if ("Notification" in window && Notification.permission === "granted") {
-    new Notification("📌 مهمتك جاهزة!", {
-      body: "تحرك الأن لمهمتك الجديده🌟",
-      icon: "imgs/praying.png"
-    });
-  }
-}
- else {
-      updateCountdown(remaining);
-    }
-  }, 1000);
-}
 function updateCountdown(ms) {
   const hours = Math.floor(ms / (1000 * 60 * 60));
   const minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
@@ -81,6 +60,27 @@ function requestNotificationPermission() {
     });
   }
 }
+function startCountdown(remaining) {
+  updateCountdown(remaining);
+  const interval = setInterval(() => {
+    remaining -= 1000;
+    if (remaining <= 0) {
+      clearInterval(interval);
+      countdownDiv.innerHTML = "✅ يمكنك الآن الحصول على مهمة جديدة!";
+      taskButton.disabled = false;
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("📌 مهمتك جاهزة!", {
+          body: "تحرك الأن لمهمتك الجديده🌟",
+          icon: "imgs/praying.png"
+        });
+      }
+    }
+    else {
+      updateCountdown(remaining);
+    }
+  }, 1000);
+}
 
 requestNotificationPermission();
 
@@ -96,6 +96,8 @@ document.addEventListener("DOMContentLoaded", () => {
   new Choices("#reciterSelect", {
     searchEnabled: true,
     itemSelectText: "",
+    shouldSort: false,
+    placeholderValue: "Searching for a reader...",
   });
 
   new Choices("#surahSelect", {
